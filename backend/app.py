@@ -171,7 +171,20 @@ def complete_order(id):
     db.session.commit()
     return jsonify({"message": "Order is Ready for Pickup "})
 
+
+with app.app_context():
+    db.create_all()
+    if not User.query.filter_by(email="admin@campus.com",role="admin")
+        admin = User(username="PrintAdmin", email="admin@campus.com",role="admin")
+        admin.set_password("admin123")
+        student = User(username="StudentUser", email="student@campus.com",role="customer")
+        student.set_password("Student123")
+        item1 = StockItem(name="Plain Cotton T-Shirt", price=800, quantity=40)
+        item2 = StockItem(name="Snapback Cap", price=500, quantity=25)
+        item3 = StockItem(name="Roll-up Event Banner", price=3500, quantity=10)
+        db.session.add_all([admin, student, item1, item2, item3])
+        db.session.commit()
+
+
 if __name__ == "__main__":
-    with app.app_context():
-        db.create_all()
     app.run(debug=True, port=5000)
