@@ -1,3 +1,4 @@
+
 import os
 from dotenv import load_dotenv
 from flask import Flask, request, jsonify
@@ -7,8 +8,10 @@ from models import db, User, StockItem, Order
 
 load_dotenv()
 
+basedir = os.path.abspath(os.path.dirname(__file__))
+
 app = Flask(__name__)
-app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("DATABASE_URL", "sqlite:///printshop.db")
+app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///" + os.path.join(basedir, "printshop.db")
 app.config["JWT_SECRET_KEY"] = os.getenv("JWT_SECRET_KEY", "campus-print-secret-key")
 
 CORS(app)
